@@ -1,0 +1,31 @@
+<section *ngIf="result">
+
+  <h2>Loan Result</h2>
+
+  <p>
+    LTV:
+    <strong
+      [style.color]="
+        result.status === 'SAFE' ? 'green' :
+        result.status === 'WARNING' ? 'orange' :
+        'red'
+      ">
+      {{ result.ltv }} %
+    </strong>
+  </p>
+
+  <p>
+    Status:
+    <strong>{{ result.status }}</strong>
+  </p>
+
+  <p>
+    Max Loan Allowed:
+    {{ result.maxLoanAmount }}
+  </p>
+
+  <p *ngIf="result.status === 'MARGIN_CALL'">
+    ⚠ Margin Call Risk!
+  </p>
+
+</section>

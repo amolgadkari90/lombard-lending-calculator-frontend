@@ -100,5 +100,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "bbf3c4a4-25d2-421f-b62b-73ccd8757cad"
   }
 }

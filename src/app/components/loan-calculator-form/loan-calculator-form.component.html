@@ -1,0 +1,37 @@
+<form [formGroup]="loanForm" (ngSubmit)="submit()">
+
+  <div>
+    <label for="portfolioValue">Portfolio Value</label>
+    <input
+      id="portfolioValue"
+      type="number"
+      formControlName="portfolioValue"
+    />
+
+    <div *ngIf="loanForm.controls.portfolioValue.touched &&
+                loanForm.controls.portfolioValue.invalid">
+      Portfolio value must be greater than zero.
+    </div>
+  </div>
+
+  <div>
+    <label for="loanAmount">Loan Amount</label>
+    <input
+      id="loanAmount"
+      type="number"
+      formControlName="loanAmount"
+    />
+
+    <div *ngIf="loanForm.controls.loanAmount.touched &&
+                loanForm.controls.loanAmount.invalid">
+      Loan amount must be greater than zero.
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="loanForm.invalid">
+  Calculate
+</button>
+
+
+</form>
+
