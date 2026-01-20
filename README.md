@@ -1,27 +1,123 @@
-# LombardLendingCalculatorFrontend
+# Lombard Lending Calculator – Frontend (Angular)
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.8.
+This repository contains the **Angular frontend** for the *Lombard Lending Calculator* application.  
+The application allows users to calculate Loan-to-Value (LTV), view loan risk status, and check the history of recent calculations by consuming a **Java Spring Boot backend**.
 
-## Development server
+The project is built with a **clean, enterprise-style approach**, keeping all business logic strictly in the backend and using Angular only for UI and API interaction.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+---
 
-## Code scaffolding
+## What This Application Does
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Takes **Portfolio Value** and **Loan Amount** as input
+- Sends data to backend for LTV calculation
+- Displays:
+  - LTV percentage
+  - Loan status (SAFE / WARNING / MARGIN_CALL)
+  - Maximum allowed loan amount
+- Allows users to fetch **last 5 loan calculations**
+- Handles validation, loading states, and errors properly
+- Shows only valid and latest results (no stale data)
 
-## Build
+---
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Tech Stack
 
-## Running unit tests
+### Frontend
+- Angular (Reactive Forms)
+- TypeScript
+- SCSS
+- Angular HTTP Client
+- HTTP Interceptors for logging and error handling
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Backend (separate repository)
+- Java Spring Boot
+- REST APIs
+- DTO-based responses using `ApiResponse<T>`
 
-## Running end-to-end tests
+---
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Architecture Overview
 
-## Further help
+Angular UI
+↓
+REST API Calls
+↓
+Spring Boot Backend
+↓
+Business Logic & Validation
+↓
+ApiResponse<T>
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+- **Frontend**: UI, validation, API calls, data display
+- **Backend**: All calculations, rules, and audit logic
+
+No financial or business calculations are done in the frontend.
+
+---
+
+## Backend APIs Used
+
+| Method | Endpoint | Description |
+|------|---------|-------------|
+| POST | `/api/loans/calculate` | Calculate LTV and loan status |
+| GET  | `/api/loans/history`   | Fetch last 5 calculations |
+| GET  | `/api/loans/health`    | Health check |
+
+Backend is expected to run on:
+http://localhost:8081
+
+
+---
+
+## How to Run This Project Locally
+
+### Prerequisites
+- Node.js (LTS version)
+- Angular CLI
+- Backend service running
+
+---
+
+### Install Dependencies
+
+```bash
+npm install
+Start Angular Application
+ng serve
+Open browser and access:
+
+http://localhost:4200
+
+Project Structure (Simplified)
+src/
+ ├── app/
+ │   ├── components/
+ │   │   ├── loan-calculator-form
+ │   │   ├── loan-result
+ │   │   └── calculation-history
+ │   ├── services/
+ │   ├── models/
+ │   ├── interceptors/
+ │   └── app.component.*
+ └── styles.scss
+
+Design & Coding Approach
+Clean separation of concerns
+Backend-driven business logic
+Strong typing using interfaces
+Reusable components
+
+Future Enhancements
+Angular routing (separate pages)
+Authentication and authorization
+Pagination for history
+Unit and integration tests
+
+Environment-based configuration
+Production build optimizations
+
+Author
+Amol Gadkari
+Java & Full Stack Developer
