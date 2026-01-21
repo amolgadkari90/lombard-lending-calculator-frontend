@@ -1,37 +1,71 @@
-<form [formGroup]="loanForm" (ngSubmit)="submit()">
+<form [formGroup]="loanForm" (ngSubmit)="submit()" novalidate>
 
-  <div>
+  <!-- Optional error summary (kept as-is, but ensure it's properly closed) -->
+  <div *ngIf="loanForm.touched && loanForm.invalid" class="error-summary" role="alert" tabindex="-1">
+    <strong>Please correct the following errors:</strong>
+    <ul>
+      <li *ngIf="loanForm.controls.portfolioValue.invalid">
+        <a href="#portfolioValue">Portfolio value must be greater than zero.</a>
+      </li>
+      <li *ngIf="loanForm.controls.loanAmount.invalid">
+        <a href="#loanAmount">Loan amount must be greater than zero.</a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="form-field">
     <label for="portfolioValue">Portfolio Value</label>
     <input
       id="portfolioValue"
       type="number"
       formControlName="portfolioValue"
+      min="0.01"
+      step="0.01"
+      aria-describedby="portfolioValue-error"
+      [attr.aria-invalid]="loanForm.controls.portfolioValue.invalid && loanForm.controls.portfolioValue.touched"
     />
 
-    <div *ngIf="loanForm.controls.portfolioValue.touched &&
-                loanForm.controls.portfolioValue.invalid">
+    <div
+      id="portfolioValue-error"
+      class="error-message"
+      *ngIf="loanForm.controls.portfolioValue.touched && loanForm.controls.portfolioValue.invalid"
+    >
       Portfolio value must be greater than zero.
     </div>
   </div>
 
-  <div>
+  <div class="form-field">
     <label for="loanAmount">Loan Amount</label>
     <input
       id="loanAmount"
       type="number"
       formControlName="loanAmount"
+      min="0.01"
+      step="0.01"
+      aria-describedby="loanAmount-error"
+      [attr.aria-invalid]="loanForm.controls.loanAmount.invalid && loanForm.controls.loanAmount.touched"
     />
 
-    <div *ngIf="loanForm.controls.loanAmount.touched &&
-                loanForm.controls.loanAmount.invalid">
+    <div
+      id="loanAmount-error"
+      class="error-message"
+      *ngIf="loanForm.controls.loanAmount.touched && loanForm.controls.loanAmount.invalid"
+    >
       Loan amount must be greater than zero.
     </div>
   </div>
 
-  <button type="submit" [disabled]="loanForm.invalid">
-  Calculate
-</button>
+  <button
+    type="submit"
+    [disabled]="loanForm.invalid"
+    aria-describedby="submit-hint"
+  >
+    Calculate
+  </button>
 
+  <!-- Optional hint -->
+  <div id="submit-hint" class="form-hint" *ngIf="loanForm.invalid">
+    Fill in valid values for both fields to enable calculation.
+  </div>
 
 </form>
-

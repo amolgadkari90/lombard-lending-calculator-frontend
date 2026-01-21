@@ -1,4 +1,5 @@
 <div class="app-container">
+
   <h1>Lombard Lending Calculator</h1>
 
   <app-loan-calculator-form
@@ -9,20 +10,22 @@
     Calculating...
   </div>
 
-  <div *ngIf="error" class="error">
-    {{ error }}
+  <!-- Backend-driven error -->
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
   </div>
 
   <hr />
 
+  <!-- Loan result -->
   <app-loan-result
-    *ngIf="result && !loading && !error"
+    *ngIf="result && !loading && !errorMessage"
     [result]="result">
   </app-loan-result>
 
   <hr />
 
-  <!-- 🔥 HISTORY BUTTON -->
+  <!-- ✅ HISTORY BUTTON (RESTORED) -->
   <button class="secondary-btn" (click)="loadHistory()">
     View Calculation History
   </button>
@@ -31,8 +34,10 @@
     Loading history...
   </div>
 
+  <!-- History table -->
   <app-calculation-history
     *ngIf="history.length"
     [history]="history">
   </app-calculation-history>
+
 </div>
